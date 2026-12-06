@@ -6,7 +6,7 @@ class Hero
      location = new PVector(0,0);
   }
   
-  
+  // this will be used to reset the position of the hero when the game restarts
   void SetPosition(float x, float y)
   {
     location.x = x;
