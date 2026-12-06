@@ -6,6 +6,9 @@ boolean GameIsRunning = true;
 // Making an array of tile objects that are the screen dimensions broken into squaresize chunks
 ArrayList<MazeBlock> Maze = new ArrayList<MazeBlock>();
 
+// Make a Hero
+Hero hero = new Hero(); 
+
 void setup() 
 {
   size(400, 400);
@@ -27,6 +30,8 @@ void setup()
   Maze.add(new MazeBlock(380, 20, 400, 380));
   Maze.add(new MazeBlock(0, 380, 400, 400));
   
+  ResetGame();
+  
   
 }
 
@@ -35,10 +40,22 @@ void draw()
   background(170);
   noStroke();
  
-  DrawMaze();
+  if (GameIsRunning)
+  {
+    DrawMaze();
+    hero.Draw();
+  }
+  
 
 }
-
+void ResetGame()
+{
+  // set Hero start positions;
+  hero.SetPosition(360,360);
+  
+  // set Monster start positions;
+  
+}
 void DrawMaze()
 {
   fill(120);
