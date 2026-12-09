@@ -45,22 +45,51 @@ void setup()
   Monsters.add(new Monster(280,120));
   
   ResetGame();
+  
+  println("If the keys don't work, restart the game");
 }
 
 void draw() 
 {
-  background(170);
-  noStroke();
- 
   if (GameIsRunning)
   {
+    background(170);
+    noStroke(); 
     DrawMaze();
     hero.Draw();
     MoveHero();
     DrawKeys();
     DrawMonsters();
+    MoveMonsters();
+    CheckCollisions();
   }  
 
+}
+void CheckCollisions()
+{
+  for (int loop=0;loop<Keys.size();loop++)
+  {
+    if(Keys.get(loop).DidYouCollide(hero.location.x,hero.location.y,hero.HeroSize))
+    {
+      // since we hit a hey, we increase the keycount
+      hero.TotalNumberOfKeys++;      
+    }
+  } 
+  
+  // go through the monster array and call its checks, if you return true, call game over
+  for (int loop=0;loop<Monsters.size();loop++)
+  {
+    if (Monsters.get(loop).DidYouCollide(hero.location.x,hero.location.y,hero.HeroSize))
+    {
+      GameOver();
+    }
+  } 
+  
+  
+}
+
+void MoveMonsters()
+{
 }
 
 void DrawKeys()
@@ -121,16 +150,26 @@ void DrawMaze()
   for (int loop=0;loop<Maze.size();loop++)
   {
        rect(Maze.get(loop).x1,Maze.get(loop).y1,Maze.get(loop).x2,Maze.get(loop).y2);
-  }  
+  }
+  // if the hero does not have all 3 keys, then draw the lock door, else, 
+  
   // now draw gate with the 3 coloured locks
-  fill(200);
-  rect(180,0,220,20);
-  fill(255,0,0);
-  rect(187,10,193,16);
-  fill(0,255,0);
-  rect(196,10,203,16);
-  fill(0,0,255);
-  rect(206,10,212,16);
+  if (hero.TotalNumberOfKeys != 3)
+  {
+    fill(200);
+    rect(180,0,220,20);
+    fill(255,0,0);
+    rect(187,10,193,16);
+    fill(0,255,0);
+    rect(196,10,203,16);
+    fill(0,0,255);
+    rect(206,10,212,16);
+  }
+  else
+  {
+    fill(170);
+    rect(180,0,220,20);    
+  }
 }
 
 void MoveHero() 
@@ -185,17 +224,55 @@ void MoveHero()
   }
 }
 
+// the maze has no specific class so I am checking the maze collision in the main project
 boolean DidYouHitTheMaze(float x, float y, float size)
 { 
+  // if you have all the keys, and the door is open, and you are moving off the screen, you are allowed to move into the door area without bonking, but once you are at y<0, you win
+  if (hero.TotalNumberOfKeys == 3)
+  {
+    if (x+size>=180 && x<=220)
+    {
+      if (y<=20 && y>0)
+      {
+        return false;
+      }
+      else if (y<0)
+      {
+        YouWin();
+        return false;
+      }
+    }
+  }
+    
   for (int loop=0;loop<Maze.size();loop++)
   {
-     if ( (x+size>=Maze.get(loop).x1 && x+size<=Maze.get(loop).x2) || (x-size>=Maze.get(loop).x1 && x-size<=Maze.get(loop).x2) )
+    // since the source point of the objects is the top left corner then you only need to check the location.x position plus the size of the character, but on the right-hand side you only need to check x since its at the left most position
+    if ( (x+size>=Maze.get(loop).x1 && x<=Maze.get(loop).x2) )
+     // since the source point of the objects is the top left corner then you only need to check the location.y position plus the size of the character to see if the character is collecting downwards into an object, and the right-hand side you only need to check y since its at the top most position
+     if ( (y+size>=Maze.get(loop).y1 && y<=Maze.get(loop).y2)) 
      {
-       if ( (y+size>=Maze.get(loop).y1 && y+size<=Maze.get(loop).y2) || (y-size>=Maze.get(loop).y1 && y-size<=Maze.get(loop).y2) ) 
-       {
-         return true;
-       }
+        return true;
      }
   }  
   return false;
+}
+
+void GameOver() 
+{
+  // Display Game Over  
+  textSize(60);
+  fill(255,0,0);
+  text("Game Over",65,190);
+  println("Press 'R' to restart");
+  GameIsRunning=false;  
+}
+
+void YouWin() 
+{
+  // Display You WIN!  
+  textSize(60);
+  fill(0,255,0);
+  text("You WIN!",90,190);
+  println("Press 'R' to restart");
+  GameIsRunning=false;  
 }

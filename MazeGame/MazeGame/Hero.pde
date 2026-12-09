@@ -1,7 +1,8 @@
 class Hero
 {
   float HeroMovementSpeed = 3;
-  float HeroSize =10;
+  float HeroSize =20;
+  int   TotalNumberOfKeys =0;
   
   PVector location;
   Hero()

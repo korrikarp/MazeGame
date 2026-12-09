@@ -42,6 +42,18 @@ class Monster
       //Eye 2
       rect(location.x+8, location.y+5, location.x+13, location.y+8);    
     }
+    
+     boolean DidYouCollide(float x, float y, float size)
+     {
+       if (x+size >= location.x && x <= location.x+size)
+       {
+         if ( (y+size >= location.y && y <= location.y+size))
+         {
+           return true;
+         }
+       }
+       return false;              
+     }    
   
   
 }
