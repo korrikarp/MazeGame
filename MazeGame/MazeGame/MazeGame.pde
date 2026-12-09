@@ -62,8 +62,7 @@ void draw()
     DrawMonsters();
     MoveMonsters();
     CheckCollisions();
-  }  
-
+  }
 }
 void CheckCollisions()
 {
@@ -90,6 +89,16 @@ void CheckCollisions()
 
 void MoveMonsters()
 {
+  
+  // go through the monster array and call their Draws
+  for (int loop=0;loop<Monsters.size();loop++)
+  {
+    Monsters.get(loop).Move();
+    
+
+      
+      
+  }   
 }
 
 void DrawKeys()
@@ -113,9 +122,10 @@ void DrawMonsters()
 
 
 void ResetGame()
-{
+{  
   // set Hero start positions;
-  hero.SetPosition(350,350);  
+  hero.SetPosition(350,350);
+  hero.TotalNumberOfKeys =0;
   
   // Places Keys in the key array at locations that are NOT in the maze walls
   float tempx=0;
@@ -140,8 +150,13 @@ void ResetGame()
   {
     Monsters.get(loop).ResetPosition();
   }
-
   
+  for (int loop=0;loop<Keys.size();loop++)
+  {
+    Keys.get(loop).IsKeyTaken=false;
+  } 
+
+   GameIsRunning = true; 
 }
 void DrawMaze()
 {
@@ -218,11 +233,19 @@ void MoveHero()
       else
       {
           println("Bonk");
-      }     
-      
-    }    
+      }      
+    }
   }
 }
+
+void keyPressed()
+{
+  if (key == 'r' && GameIsRunning==false) 
+  {
+     ResetGame();
+  } 
+}
+
 
 // the maze has no specific class so I am checking the maze collision in the main project
 boolean DidYouHitTheMaze(float x, float y, float size)

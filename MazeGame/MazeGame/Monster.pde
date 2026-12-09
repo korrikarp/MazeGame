@@ -43,17 +43,55 @@ class Monster
       rect(location.x+8, location.y+5, location.x+13, location.y+8);    
     }
     
-     boolean DidYouCollide(float x, float y, float size)
-     {
-       if (x+size >= location.x && x <= location.x+size)
+    boolean DidYouCollide(float x, float y, float size)
+    {
+      if (x+size >= location.x && x <= location.x+size)
+      {
+        if ( (y+size >= location.y && y <= location.y+size))
+        {
+          return true;
+        }
+      }
+      return false;              
+    }
+    
+    void Move()
+    {
+      if (velocity.x==0.0 && velocity.y==0.0)
+      {
+        PickDirection();
+      }
+      location.add(velocity); 
+    }
+    
+    void PickDirection()
+    {
+        // if you are not moving, pick a random direction and set the velocity accordingly
+        int direction = (int)random(1,4);
+        
+        println("direction="+direction);
+        
+       if (direction == 1)    // moving up
        {
-         if ( (y+size >= location.y && y <= location.y+size))
-         {
-           return true;
-         }
+         velocity.x = 0.0;
+         velocity.y = -0.5;
        }
-       return false;              
-     }    
-  
+       else if (direction == 2) // moving left
+       {
+          velocity.x = 0.5;
+          velocity.y = 0.0;
+       }
+       else if (direction == 3) // moving down
+       {
+         velocity.x = 0.0;
+         velocity.y = 0.5;
+       }
+       else if (direction == 4) // moving right
+       {
+          velocity.x = -0.5;
+          velocity.y = 0.0;
+       }
+           
+    }
   
 }
