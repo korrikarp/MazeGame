@@ -18,10 +18,27 @@ class Hero
   
   void Draw()
   {
-    // I plan on changing this but for now, just an ellipse
-    fill(0,255,255);
-    //rect(location.x,location.y,location.x+20,location.y+20);
-    ellipse(location.x,location.y,20,20);
+    //Hero
+    //Head
+    fill(167, 142, 115);
+    rect(location.x, location.y, location.x+13, location.y+11);
+    //Body
+    fill(74, 116, 142);
+    rect(location.x+3,  location.y+11, location.x+11, location.y+17);
+    //Leg 1
+    fill(91, 73, 131);
+    rect(location.x+3, location.y+17, location.x+6, location.y+20);
+    //Leg 2
+    rect(location.x+8, location.y+17, location.x+11, location.y+20);
+    
+    //Hair
+    fill(80, 69, 52);
+    rect(location.x, location.y, location.x+13, location.y+4);
+    //Eye 1
+    fill(0);
+    rect(location.x, location.y+5, location.x+6, location.y+8);
+    //Eye 2
+    rect(location.x+8, location.y+5, location.x+13, location.y+8);
   }
     
   

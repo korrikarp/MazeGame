@@ -23,9 +23,24 @@ class Monster
    } 
     
     void Draw()
-    {       
-      fill(0,128,0);    
-      ellipse(location.x,location.y,20,20);     
+    {      
+      //Head
+      fill(76, 131, 28);
+      rect(location.x, location.y, location.x+13, location.y+11);
+      //Body
+      fill(91, 73, 131);
+      rect(location.x+3,location.y+11, location.x+11, location.y+17);
+      //Leg 1
+      fill(80, 69, 52);
+      rect(location.x+3, location.y+17, location.x+6, location.y+20);
+      //Leg 2
+      rect(location.x+8, location.y+17, location.x+11, location.y+20);
+      
+      //Eye 1
+      fill(147, 23, 9);
+      rect(location.x, location.y+5, location.x+6, location.y+8);
+      //Eye 2
+      rect(location.x+8, location.y+5, location.x+13, location.y+8);    
     }
   
   

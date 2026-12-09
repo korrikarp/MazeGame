@@ -86,7 +86,7 @@ void DrawMonsters()
 void ResetGame()
 {
   // set Hero start positions;
-  hero.SetPosition(360,360);  
+  hero.SetPosition(350,350);  
   
   // Places Keys in the key array at locations that are NOT in the maze walls
   float tempx=0;
@@ -187,7 +187,6 @@ void MoveHero()
 
 boolean DidYouHitTheMaze(float x, float y, float size)
 { 
-  
   for (int loop=0;loop<Maze.size();loop++)
   {
      if ( (x+size>=Maze.get(loop).x1 && x+size<=Maze.get(loop).x2) || (x-size>=Maze.get(loop).x1 && x-size<=Maze.get(loop).x2) )

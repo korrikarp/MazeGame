@@ -2,6 +2,7 @@ class Key
 {
    PVector location;
    int keyColour;
+   boolean IsKeyTaken = false;
    
    Key(int colour)
    {
@@ -11,6 +12,9 @@ class Key
       
    void Draw()
    {
+     if (IsKeyTaken)
+       return;
+       
       // red key
       if (keyColour == 1)
       {        
@@ -26,6 +30,10 @@ class Key
       {
          fill(0,0,255);
       }      
-      ellipse(location.x,location.y,20,20);     
-   }  
+        //Key
+        ellipse(location.x+5, location.y, 10, 10);
+        rect(location.x+3, location.y+3, location.x+7, location.y+15);
+        rect(location.x, location.y+13, location.x+7, location.y+15);
+        rect(location.x, location.y+10, location.x+7, location.y+12);   
+     }  
 }
