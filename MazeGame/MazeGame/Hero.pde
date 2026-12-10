@@ -5,6 +5,7 @@ class Hero
   int   TotalNumberOfKeys =0;
   
   PVector location;
+  PVector BonkLocation;
   Hero()
   {
      location = new PVector(0,0);

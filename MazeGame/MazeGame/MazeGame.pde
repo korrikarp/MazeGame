@@ -40,9 +40,12 @@ void setup()
 
   // lets create 4 monsters 
   Monsters.add(new Monster(40,40));
-  Monsters.add(new Monster(360,40));
+  Monsters.add(new Monster(350,40));
   Monsters.add(new Monster(120,120));
-  Monsters.add(new Monster(280,120));
+  Monsters.add(new Monster(280,120));  
+  Monsters.add(new Monster(110,250));
+  Monsters.add(new Monster(300,250));
+
   
   ResetGame();
   
@@ -88,16 +91,11 @@ void CheckCollisions()
 }
 
 void MoveMonsters()
-{
-  
+{  
   // go through the monster array and call their Draws
   for (int loop=0;loop<Monsters.size();loop++)
   {
     Monsters.get(loop).Move();
-    
-
-      
-      
   }   
 }
 
@@ -147,8 +145,10 @@ void ResetGame()
   
   // set Monster start positions;
   for (int loop=0;loop<Monsters.size();loop++)
-  {
+  {    
     Monsters.get(loop).ResetPosition();
+    Monsters.get(loop).IsAggressive=false;
+    Monsters.get(loop).PreviousAggressionTime=0;    
   }
   
   for (int loop=0;loop<Keys.size();loop++)
@@ -186,7 +186,17 @@ void DrawMaze()
     rect(180,0,220,20);    
   }
 }
+void SetBonkAction()
+{
+  println("Bonk");     
+  hero.BonkLocation = hero.location.copy();
+  for (int loop=0;loop<Monsters.size();loop++)
+  { 
+    Monsters.get(loop).IsAggressive= true;
+    Monsters.get(loop).PreviousAggressionTime=millis();    
+  }
 
+}
 void MoveHero() 
 {
   if (keyPressed)
@@ -199,7 +209,7 @@ void MoveHero()
       }
       else
       {
-        println("Bonk");          
+        SetBonkAction();
       }
     }
     else if (key == 's') 
@@ -210,7 +220,7 @@ void MoveHero()
       }
       else
       {
-          println("Bonk");
+        SetBonkAction();
       }
     }
     else if (key == 'a') 
@@ -221,7 +231,7 @@ void MoveHero()
       }
       else
       {
-          println("Bonk");
+        SetBonkAction();
       }      
     }
     else if (key == 'd') 
@@ -232,7 +242,7 @@ void MoveHero()
       }
       else
       {
-          println("Bonk");
+        SetBonkAction();
       }      
     }
   }
@@ -240,7 +250,7 @@ void MoveHero()
 
 void keyPressed()
 {
-  if (key == 'r' && GameIsRunning==false) 
+  if (key == 'r' /*&& GameIsRunning==false*/) 
   {
      ResetGame();
   } 
@@ -286,7 +296,7 @@ void GameOver()
   textSize(60);
   fill(255,0,0);
   text("Game Over",65,190);
-  println("Press 'R' to restart");
+  println("Press 'r' to restart");
   GameIsRunning=false;  
 }
 
@@ -296,6 +306,6 @@ void YouWin()
   textSize(60);
   fill(0,255,0);
   text("You WIN!",90,190);
-  println("Press 'R' to restart");
+  println("Press 'r' to restart");
   GameIsRunning=false;  
 }
